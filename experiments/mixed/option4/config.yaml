@@ -1,0 +1,46 @@
+name: 10, (control) mixed option 4, level-1-saccades
+description:
+  In this experiment, we will train and evaluate the CONTROL of the fourth option for a mixed fnn model on the level-1-saccades task.
+  Option 4 (Minimally functional) replaces global average pooling by a functional dense layer with pooling.
+  The control only uses non functional layers to test the hypothesis that the functional layers are necessary for the model to work.
+
+autocommit:
+  - "scripts/jsonToCsv.py"
+  - "scripts/concatCsvFiles.py"
+  - "scripts/trainTestSplit.py"
+
+# run:
+#   id: "c13a9ec83c5445338bc9d83c43d03453"
+#   load_model: false
+#   train_model: true
+#   eval_model: true
+
+task: "level-1-saccades"
+
+data:
+  path: "./data/processed/csv/"
+  # filtered: true
+
+train:
+  shift: 4
+  epochs: 30
+  batch_size: 384
+  # autolog:
+  #   log_every_epoch: false
+  #   log_every_n_steps: 1000
+
+test:
+  shift: 1
+
+validation:
+  shift: 1
+  participants: ["001", "020", "028", "042", "052", "069"]
+
+model:
+  window_size: 1024
+  optimizer_params:
+    learning_rate: 0.0008
+  compile_params:
+    loss: "mse"
+    metrics: ["med", "corr_x", "corr_y"]
+    eval_metrics: ["med", "precision", "fdcd128-256", "corr", "corr_x", "corr_y"]

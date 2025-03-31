@@ -1,0 +1,47 @@
+name: fnn hyperparameter tuning, level-2-smooth
+description:
+  In this experiment, we will tune the hyperparameters of the FNN model on the level-2-smooth task.
+  Models wont train for long so that we can run a lot of trials.
+
+autocommit:
+  - "scripts/jsonToCsv.py"
+  - "scripts/concatCsvFiles.py"
+  - "scripts/trainTestSplit.py"
+
+# run:
+#   id: "e1b3dacfc7b64edf92550b08a1293d96"
+
+task: "level-2-smooth"
+
+data:
+  path: "./data/processed/csv/"
+  # filtered: true
+
+train:
+  shift: 4
+  epochs: 15
+  batch_size: 384
+  # autolog:
+  #   log_every_epoch: false
+  #   log_every_n_steps: 1000
+
+test:
+  shift: 1
+
+validation:
+  shift: 1
+  participants: ["001", "020", "028", "042", "052", "069"]
+
+model:
+  # window_size: 512
+  # optimizer_params:
+  #   learning_rate: 0.001
+  compile_params:
+    loss: "mse"
+    metrics: ["med", "corr_x", "corr_y"]
+    eval_metrics: ["med", "precision", "fdcd128-256", "corr", "corr_x", "corr_y"]
+
+tuning:
+  n_trials: 35
+  metric: "corr"
+  direction: "maximize"

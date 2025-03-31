@@ -1,0 +1,18 @@
+name: baseline random level-2-smooth
+description:
+  A simple baseline model for the level-2 smooth task.
+  The model always predicts a random x and y coordinate within the 440x220mm boundary.
+
+autocommit:
+  - "scripts/jsonToCsv.py"
+  - "scripts/concatCsvFiles.py"
+  - "scripts/trainTestSplit.py"
+
+task: "level-2-smooth"
+
+data:
+  path: "./data/imputed/csv/"
+  # filtered: true
+
+validation:
+  participants: ["001", "020", "028", "042", "052", "069"]

@@ -1,0 +1,45 @@
+name: tuning 1, best level-1-saccades, filtered
+description:
+  In this experiment, we will retrain the best model, from the hyperparameter tuning experiment on the level-1-saccades task, on the filtered data. 
+  This will allow us to decide if we want to continue with the filtered data.
+
+autocommit:
+  - "scripts/jsonToCsv.py"
+  - "scripts/concatCsvFiles.py"
+  - "scripts/trainTestSplit.py"
+
+# run:
+#   id: "c13a9ec83c5445338bc9d83c43d03453"
+#   load_model: false
+#   train_model: true
+#   eval_model: true
+
+task: "level-1-saccades"
+
+data:
+  path: "./data/processed/csv/"
+  filtered: true
+
+train:
+  shift: 4
+  epochs: 30
+  batch_size: 384
+  # autolog:
+  #   log_every_epoch: false
+  #   log_every_n_steps: 1000
+
+test:
+  shift: 1
+
+validation:
+  shift: 1
+  participants: ["001", "020", "028", "042", "052", "069"]
+
+model:
+  # window_size: 512
+  # optimizer_params:
+  #   learning_rate: 0.001
+  compile_params:
+    loss: "mse"
+    metrics: ["med"]
+    eval_metrics: ["med", "precision"]

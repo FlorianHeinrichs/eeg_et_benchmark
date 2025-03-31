@@ -1,0 +1,16 @@
+name: BMOTE tuning
+description:
+  An experiment to tune the constant C of the BMOTE model.
+  We try 20 equally spaced values between 5 and 50.
+  For every model we calculate the power of the predicted signal
+
+autocommit:
+  - "scripts/jsonToCsv.py"
+  - "scripts/concatCsvFiles.py"
+  - "scripts/trainTestSplit.py"
+
+data:
+  path: "./data/processed/csv/"
+
+train:
+  shift: 1

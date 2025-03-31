@@ -1,0 +1,18 @@
+name: baseline mean level-2-saccades
+description:
+  A simple baseline model for the level-2 saccades task.
+  The model always predicts the mean of the training set.
+
+autocommit:
+  - "scripts/jsonToCsv.py"
+  - "scripts/concatCsvFiles.py"
+  - "scripts/trainTestSplit.py"
+
+task: "level-2-saccades"
+
+data:
+  path: "./data/imputed/csv/"
+  # filtered: true
+
+validation:
+  participants: ["001", "020", "028", "042", "052", "069"]

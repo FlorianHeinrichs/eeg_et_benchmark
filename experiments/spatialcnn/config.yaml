@@ -1,0 +1,55 @@
+name: SpatialFilterCNN level-2-smooth, high quality subset, less filtering, regularized
+description:
+  In this experiment we train the SpatialFilterCNN model with the best params determined in the tuning experiments on the level-2-smooth task.
+  All data (train, validation and test) is filtered to only include the high quality windows.
+  Windows are filtered 1. if they include blinks 2. if the state is not "moving" 
+  The target is the shifted stimulus position.
+  EEG is filtered using two notch filters at 50Hz (powerline) and 60Hz (monitor refresh rate).
+  We use shift 2 for training instead of shift 4. 
+  The model is regularized with dropout layers and L2 regularization.
+
+autocommit:
+  - "scripts/jsonToCsv.py"
+  - "scripts/concatCsvFiles.py"
+  - "scripts/trainTestSplit.py"
+
+task: "level-2-smooth"
+
+data:
+  path: "./data/processed/csv/"
+  exclude: ["002", "004", "016", "017", "018", "019", "020", "050", "062", "063", "064", "065", "066", "067", "079", 
+            "007", "008", "80", "89", "90", "91", "92", "97"]
+
+train:
+  shift: 2
+  batch_size: 384
+  epochs: 30
+  # autolog:
+  #   log_every_epoch: false
+  #   log_every_n_steps: 1000
+  # fit_params:
+  #   steps_per_epoch: 100
+
+validation:
+  shift: 1
+  participants: ["001", "020", "028", "042", "052", "069"]
+
+test:
+  shift: 1
+
+model:
+  # window_size: 512
+  # optimizer_params:
+  #   learning_rate: 0.001
+  # outputs: 2
+  # output_activation: "linear"
+  compile_params:
+    loss: "mse"
+    metrics: ["med", "corr_x", "corr_y"]
+    eval_metrics: ["med", "precision", "fdcd128", "corr", "corr_x", "corr_y"]
+  # outputs: 5 
+  # output_activation: "softmax"
+  # compile_params:
+  #   loss: "categorical_crossentropy"
+  #   metrics: ["categorical_accuracy"]
+  # model_uri: "runs:/24c7b2df3c014d5fa25edaab3de014ca/model"
