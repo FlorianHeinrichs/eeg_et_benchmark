@@ -1,4 +1,4 @@
-# Consumer-Grade EEG Eye-Tracking Dataset
+# EEG-EyeTrack: A Benchmark for Time Series and Functional Data Analysis with Open Challenges and Baselines
 
 ## Overview
 This repository contains code related to the paper "EEG-EyeTrack: A Benchmark 
