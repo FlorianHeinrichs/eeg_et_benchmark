@@ -45,15 +45,15 @@ This project is licensed under the [MIT License](https://github.com/FlorianHeinr
 
 ## Citation
 
-If you use this code in your own work, please cite the following preprint:
+If you use this code in your own work, please cite the following paper:
 
-- Vasconcelos Afonso, T. and Heinrichs, F. (2025). Consumer-grade eeg-based eye tracking. *arXiv preprint arXiv:2503.14322*.
+- Afonso, T. V. and Heinrichs, F. (2026). EEG-EyeTrack: A Benchmark for Time Series and Functional Data Analysis with Open Challenges and Baselines. *Transactions on Machine Learning Research*.
 
 BibTeX:
 
-    @article{afonso2025,
-    	title={Consumer-grade EEG-based Eye Tracking},
+    @article{afonso2026,
+    	title={EEG-EyeTrack: A Benchmark for Time Series and Functional Data Analysis with Open Challenges and Baselines},
     	author={Afonso, Tiago Vasconcelos and Heinrichs, Florian},
-    	journal={arXiv preprint arXiv:2503.14322},
-    	year={2025}
+    	journal={Transactions on Machine Learning Research},
+    	year={2026}
     }
